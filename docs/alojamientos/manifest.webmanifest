@@ -1,0 +1,25 @@
+{
+  "name": "Alojamientos en Constantina",
+  "short_name": "Constantina",
+  "description": "Tres alojamientos turísticos en el centro de Constantina, Sierra Norte de Sevilla: El Mirador del Castillo, Morería Suites y Mi pequeño refugio.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#a4502a",
+  "icons": [
+    {
+      "src": "img/icono.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icono.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

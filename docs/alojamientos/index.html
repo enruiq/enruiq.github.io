@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alojamientos</title>
+<meta name="description" content="">
+<!-- PWA: el nombre, el icono y los colores salen de config.js (ver personalizar.js) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#a4502a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="">
+<link rel="icon" href="img/icono.svg">
+<link rel="apple-touch-icon" href="img/icono.svg">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf7f2; --card:#fff; --ink:#2b2420; --muted:#6f6359; --line:#e8e0d5;
+    --accent:#a4502a; --accent-ink:#fff; --olive:#5d6b3a; --shadow:0 6px 24px rgba(60,40,20,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+  /* Cabecera */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{font-family:Fraunces,serif;font-weight:700;font-size:1.2rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand img{height:36px;width:auto}
+  nav a{text-decoration:none;color:var(--muted);font-size:.95rem;margin-left:20px}
+  nav a:hover{color:var(--accent)}
+
+  /* Portada */
+  .hero{position:relative;min-height:72vh;display:flex;align-items:flex-end;color:#fff;
+    background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.6)),var(--hero-img,none) center/cover #555}
+  .hero .wrap{padding-bottom:56px}
+  .hero h1{font-family:Fraunces,serif;font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:0 0 12px;max-width:14ch}
+  .hero p{font-size:1.15rem;max-width:52ch;margin:0 0 24px;opacity:.95}
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;border:0;cursor:pointer}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+
+  section{padding:72px 0}
+  h2{font-family:Fraunces,serif;font-size:clamp(1.7rem,3.5vw,2.4rem);margin:0 0 8px}
+  .lead{color:var(--muted);max-width:60ch;margin:0 0 40px}
+
+  /* Tarjetas resumen */
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;display:flex;flex-direction:column;transition:transform .2s}
+  .card:hover{transform:translateY(-4px)}
+  .card img{aspect-ratio:4/3;object-fit:cover}
+  .card .body{padding:18px 20px 22px}
+  .card h3{font-family:Fraunces,serif;margin:0 0 4px;font-size:1.35rem}
+  .card .meta{color:var(--muted);font-size:.92rem}
+  .score{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem;margin-top:10px}
+  .score b{background:#003b95;color:#fff;border-radius:6px 6px 6px 0;padding:2px 7px}
+
+  /* Ficha de cada alojamiento */
+  .prop{border-top:1px solid var(--line)}
+  .prop-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:24px}
+  .prop-head .addr{color:var(--muted);margin:0}
+  .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:8px;border-radius:16px;overflow:hidden;margin-bottom:12px}
+  .gallery button{padding:0;border:0;cursor:zoom-in;background:#ddd;overflow:hidden}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  .gallery button:hover img{transform:scale(1.04)}
+  .gallery button:first-child{grid-row:span 2}
+  .gallery button:nth-child(n+6){display:none}
+  .more{font-size:.9rem;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;padding:0;margin-bottom:28px}
+  .cols{display:grid;grid-template-columns:1.6fr 1fr;gap:40px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px;padding:0;list-style:none}
+  .chips li{background:#efe8dd;border-radius:999px;padding:5px 12px;font-size:.88rem}
+  .facts{background:var(--card);border-radius:16px;padding:22px;box-shadow:var(--shadow);align-self:start}
+  .facts dl{margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.94rem}
+  .facts dt{color:var(--muted)}
+  .facts dd{margin:0;font-weight:500}
+  .facts .btn{width:100%;text-align:center}
+  blockquote{margin:0 0 14px;padding:14px 16px;background:var(--card);border-left:3px solid var(--olive);border-radius:8px;font-size:.95rem}
+  blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:.85rem;margin-top:6px}
+
+  /* Zona / pueblo */
+  .town{background:#2f3a22;color:#f3efe6}
+  .town .lead{color:#cfd3bf}
+  .town ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .town li{background:rgba(255,255,255,.06);border-radius:12px;padding:18px}
+  .town li strong{display:block;font-family:Fraunces,serif;font-size:1.15rem}
+
+  footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
+
+  /* Visor de fotos */
+  .lb{position:fixed;inset:0;background:rgba(10,8,6,.92);display:none;align-items:center;justify-content:center;z-index:50}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:84vh;border-radius:8px}
+  .lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer}
+  .lb .x{top:16px;right:16px}.lb .prev{left:16px}.lb .next{right:16px}
+  .lb .count{position:absolute;bottom:18px;color:#ddd;font-size:.9rem}
+
+  @media (max-width:760px){
+    nav{display:none}
+    .cols{grid-template-columns:1fr;gap:24px}
+    .gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 120px}
+    .gallery button:first-child{grid-column:span 2;grid-row:auto}
+    .gallery button:nth-child(n+4){display:none}
+    section{padding:52px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- Todo el contenido se rellena desde config.js -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"></a>
+    <nav></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1></h1>
+    <p></p>
+    <a class="btn" href="#alojamientos"></a>
+  </div>
+</div>
+
+<section id="alojamientos">
+  <div class="wrap">
+    <h2></h2>
+    <p class="lead"></p>
+    <div class="grid3"></div>
+  </div>
+</section>
+
+<div id="fichas"></div>
+
+<footer>
+  <div class="wrap"></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotos">
+  <button class="x" aria-label="Cerrar">×</button>
+  <button class="prev" aria-label="Anterior">‹</button>
+  <img alt="">
+  <button class="next" aria-label="Siguiente">›</button>
+  <div class="count"></div>
+</div>
+
+<script>
+  /* ---------- Personalización (marca, colores, PWA) ---------- */
+  const C = window.APP_CONFIG;
+  const $ = s => document.querySelector(s);
+  const attr = v => String(v ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const app = C.app;
+
+  document.documentElement.lang = app.idioma || 'es';
+  document.title = app.nombre;
+  $('meta[name="description"]').content = app.descripcion || '';
+  $('meta[name="theme-color"]').content = app.colorPrincipal;
+  $('meta[name="apple-mobile-web-app-title"]').content = app.nombreCorto || app.nombre;
+  $('link[rel="icon"]').href = app.icono;
+  $('link[rel="apple-touch-icon"]').href = app.icono;
+  const root = document.documentElement.style;
+  root.setProperty('--accent', app.colorPrincipal);
+  root.setProperty('--bg', app.colorFondo);
+
+  /* ---------- Contenido ---------- */
+  const brand = $('.brand');
+  brand.innerHTML = (app.logo ? `<img src="${attr(app.logo)}" alt="">` : '') + `<span>${app.nombre}</span>`;
+
+  const zona = C.zona;
+  $('nav').innerHTML = C.alojamientos.map(a => `<a href="#${a.id}">${a.nombre}</a>`).join('')
+    + (zona ? `<a href="#${zona.id}">${zona.menu}</a>` : '');
+
+  $('.hero').style.setProperty('--hero-img', `url("${attr(C.portada.imagen)}")`);
+  $('.hero h1').innerHTML = C.portada.titulo;
+  $('.hero p').innerHTML = C.portada.texto;
+  $('.hero .btn').textContent = C.portada.boton || 'Ver alojamientos';
+
+  $('#alojamientos h2').innerHTML = C.listado.titulo;
+  $('#alojamientos .lead').innerHTML = C.listado.texto;
+  $('.grid3').innerHTML = C.alojamientos.map(a => `
+      <a class="card" href="#${a.id}">
+        <img src="${attr(a.fotos[0])}" alt="${attr(a.nombre)}" loading="lazy">
+        <div class="body">
+          <h3>${a.nombre}</h3>
+          <div class="meta">${a.resumen || ''}</div>
+          ${a.puntuacion ? `<div class="score"><b>${a.puntuacion}</b> ${a.puntuacionTexto || ''}</div>` : ''}
+        </div>
+      </a>`).join('');
+
+  $('#fichas').innerHTML = C.alojamientos.map(a => `
+<section id="${a.id}" class="prop">
+  <div class="wrap">
+    <div class="prop-head">
+      <div>
+        <h2>${a.nombre}</h2>
+        <p class="addr">${a.direccion || ''}</p>
+      </div>
+      ${a.puntuacion ? `<div class="score"><b>${a.puntuacion}</b> ${a.puntuacionDetalle || ''}</div>` : ''}
+    </div>
+    <div class="gallery"></div>
+    <button class="more" data-open="${a.id}">Ver las ${a.fotos.length} fotos</button>
+    <div class="cols">
+      <div>
+        ${(a.descripcion || []).map(p => `<p>${p}</p>`).join('')}
+        <ul class="chips">${(a.servicios || []).map(s => `<li>${s}</li>`).join('')}</ul>
+        ${(a.opiniones || []).map(o => `<blockquote>“${o.texto}”<cite>${o.autor}</cite></blockquote>`).join('')}
+      </div>
+      <aside class="facts">
+        <dl>${(a.datos || []).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+        ${a.reserva ? `<a class="btn" target="_blank" rel="noopener" href="${attr(a.reserva.url)}">${a.reserva.texto || 'Reservar'}</a>` : ''}
+      </aside>
+    </div>
+  </div>
+</section>`).join('') + (zona ? `
+<section id="${zona.id}" class="town">
+  <div class="wrap">
+    <h2>${zona.titulo}</h2>
+    <p class="lead">${zona.texto}</p>
+    <ul>${zona.lugares.map(l => `<li><strong>${l.nombre}</strong>${l.texto}</li>`).join('')}</ul>
+  </div>
+</section>` : '');
+
+  const anf = C.anfitrion || {};
+  $('footer .wrap').innerHTML = [app.nombre, anf.nombre && `Anfitrión: ${anf.nombre}`, anf.idiomas && `Hablamos ${anf.idiomas}`]
+    .filter(Boolean).join(' · ');
+
+  /* ---------- Galerías y visor de fotos ---------- */
+  const sets = {};
+  C.alojamientos.forEach(a => {
+    const g = document.querySelector(`#${a.id} .gallery`);
+    sets[a.id] = a.fotos;
+    g.innerHTML = a.fotos.map((src, i) =>
+      `<button data-i="${i}" aria-label="Ver foto ${i + 1}"><img src="${attr(src)}" alt="" loading="lazy"></button>`).join('');
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (b) open(a.id, +b.dataset.i);
+    });
+  });
+  document.querySelectorAll('.more').forEach(b => b.onclick = () => open(b.dataset.open, 0));
+
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), cnt = lb.querySelector('.count');
+  let cur = [], idx = 0;
+  function show() { lbImg.src = cur[idx]; cnt.textContent = `${idx + 1} / ${cur.length}`; }
+  function open(key, i) { cur = sets[key]; idx = i; show(); lb.classList.add('open'); }
+  function close() { lb.classList.remove('open'); }
+  function step(d) { idx = (idx + d + cur.length) % cur.length; show(); }
+  lb.querySelector('.x').onclick = close;
+  lb.querySelector('.prev').onclick = () => step(-1);
+  lb.querySelector('.next').onclick = () => step(1);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+
+  /* ---------- PWA: funcionamiento sin conexión e instalación ---------- */
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+</body>
+</html>

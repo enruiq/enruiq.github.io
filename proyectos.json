@@ -1,0 +1,105 @@
+{
+  "nombre": "Enrique Bozada",
+  "titulo": "Enrique Bozada · Proyectos",
+  "antetitulo": "Desarrollador de día, creador de productos el resto del tiempo",
+  "saludo": "Hola, soy Enrique.",
+  "lema": "Construyo herramientas y productos con ayuda de la IA. Aquí están todos mis proyectos: si alguno te sirve, úsalo gratis.",
+  "foto": "fuentes/perfil/foto.webp",
+  "redes": [
+    {
+      "nombre": "LinkedIn",
+      "url": "https://www.linkedin.com/in/enrique-bozada-marquez/"
+    },
+    {
+      "nombre": "X",
+      "url": "https://x.com/EnriqueBozada"
+    }
+  ],
+  "autor": "enruiq",
+  "listos": [
+    {
+      "slug": "club365",
+      "nombre": "Club365",
+      "tipo": "Producto",
+      "descripcion": "Gestor de redes sociales con IA para clubes deportivos amateur: prepara y publica el contenido del club de forma automática. Prueba gratis 15 días.",
+      "logo": "../ClubMediaAI/frontend/public/logo-club365.png",
+      "externo": "https://club365.es"
+    },
+    {
+      "slug": "encaje-cocinas",
+      "nombre": "Encaje Cocinas",
+      "tipo": "Herramienta",
+      "descripcion": "Diseña tu cocina en 3D con módulos de IKEA, Leroy Merlin u Obramat: mide la habitación, coloca fregadero y placa, elige el estilo y compara el presupuesto en cada tienda.",
+      "nota": "Precios consultados el 21/11/2026. Pueden haber cambiado.",
+      "origen": {
+        "copia": "fuentes/encaje-cocinas"
+      }
+    },
+    {
+      "slug": "arbol-navidad",
+      "nombre": "Árbol de Navidad con nombres",
+      "tipo": "Herramienta",
+      "descripcion": "Escribe los nombres y genera un árbol con las letras unidas en una sola pieza. Exporta SVG para cortadora láser y 3MF para impresora 3D.",
+      "origen": {
+        "copia": "../arbol-navidad-3d/arbol-navidad",
+        "solo": [
+          "index.html"
+        ]
+      }
+    },
+    {
+      "slug": "alojamientos",
+      "nombre": "App para alojamientos",
+      "tipo": "Plantilla",
+      "descripcion": "Web instalable en el móvil para anfitriones: muestra tus casas con fotos, servicios, opiniones y enlace de reserva, con tu nombre y tu logo. El ejemplo son tres alojamientos de Constantina.",
+      "codigo": true,
+      "origen": {
+        "copia": "../AlojamientosConstantina",
+        "excluir": [
+          ".git"
+        ]
+      }
+    },
+    {
+      "slug": "seventeen",
+      "nombre": "Seventeen · Asesor de regalos",
+      "tipo": "Asistente",
+      "descripcion": "Responde unas preguntas sencillas y recibe ideas para un regalo o para organizar una celebración: bodas, comuniones, cumpleaños o empresa.",
+      "logo": "../Seventeen/docs/brand/LOGO.png",
+      "origen": {
+        "next": "../Seventeen"
+      }
+    },
+    {
+      "slug": "filo-iberico",
+      "nombre": "Filo Ibérico",
+      "tipo": "Demo",
+      "descripcion": "Tienda de jamones y chacinas de demostración: acompaña a una loncha desde la pieza hasta el plato deslizando la página. El carrito funciona, pero no se cobra ni se envía nada.",
+      "origen": {
+        "copia": "fuentes/filo-iberico"
+      }
+    }
+  ],
+  "proximamente": [
+    {
+      "nombre": "VozNotas",
+      "descripcion": "Graba una conversación, transcríbela separando quién habla y pide un resumen, tareas o recordatorios.",
+      "logo": "../VozNotas/app/assets/icon.png"
+    },
+    {
+      "nombre": "MiGestoría",
+      "descripcion": "Facturas, gastos y declaraciones trimestrales (303 y 130) para autónomos, con los datos guardados en tu propio navegador.",
+      "logo": "fuentes/logos/migestoria.svg"
+    },
+    {
+      "nombre": "Feriarte",
+      "descripcion": "Mercados y ferias artesanales: los organizadores publican sus eventos, los artesanos se inscriben desde el móvil y el público consulta el mapa.",
+      "logo": "../Feriarte/frontend/public/brand/icon-512.png"
+    },
+    {
+      "nombre": "Alcalá Nos Importa",
+      "descripcion": "Plataforma ciudadana para Alcalá de Guadaíra: escuchar, informar y mejorar juntos la ciudad.",
+      "logo": "../AlcalaNosImporta/frontend/public/images/logo.png"
+    }
+  ]
+}

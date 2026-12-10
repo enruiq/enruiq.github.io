@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icono genérico por defecto: sustitúyelo por el logo del anfitrión (config.js → app.icono) -->
+  <rect width="512" height="512" fill="#a4502a"/>
+  <path d="M256 120 108 248h40v144h80v-96h56v96h80V248h40z" fill="#faf7f2"/>
+</svg>
