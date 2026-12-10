@@ -26,6 +26,14 @@
       "externo": "https://club365.es"
     },
     {
+      "slug": "alcala-nos-importa",
+      "nombre": "Alcalá Nos Importa",
+      "tipo": "Plataforma",
+      "descripcion": "Plataforma ciudadana para Alcalá de Guadaíra: avisa de incidencias en tu barrio, consulta las noticias y explora el presupuesto alternativo 2027 partida a partida.",
+      "logo": "../AlcalaNosImporta/frontend/public/images/logo.png",
+      "externo": "https://alcalanosimporta.com"
+    },
+    {
       "slug": "encaje-cocinas",
       "nombre": "Encaje Cocinas",
       "tipo": "Herramienta",
@@ -95,11 +103,6 @@
       "nombre": "Feriarte",
       "descripcion": "Mercados y ferias artesanales: los organizadores publican sus eventos, los artesanos se inscriben desde el móvil y el público consulta el mapa.",
       "logo": "../Feriarte/frontend/public/brand/icon-512.png"
-    },
-    {
-      "nombre": "Alcalá Nos Importa",
-      "descripcion": "Plataforma ciudadana para Alcalá de Guadaíra: escuchar, informar y mejorar juntos la ciudad.",
-      "logo": "../AlcalaNosImporta/frontend/public/images/logo.png"
     }
   ]
 }
