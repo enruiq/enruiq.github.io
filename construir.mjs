@@ -80,6 +80,8 @@ for (const p of cat.listos) {
   const destino = path.join(SALIDA, p.slug);
   if (p.origen.copia) await copiar(desde(p.origen.copia), destino, p.origen);
   else if (p.origen.next) await construirNext(desde(p.origen.next), p.slug, destino);
+  // "inicio": la página principal del proyecto no se llama index.html
+  if (p.origen.inicio) await fs.rename(path.join(destino, p.origen.inicio), path.join(destino, 'index.html'));
   if (!existsSync(path.join(destino, 'index.html'))) throw new Error(`${p.slug} no tiene index.html`);
 }
 

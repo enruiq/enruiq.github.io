@@ -45,7 +45,7 @@
     },
     {
       "slug": "arbol-navidad",
-      "nombre": "Árbol de Navidad con nombres",
+      "nombre": "Árbol de Navidad con nombres (con base)",
       "tipo": "Herramienta",
       "descripcion": "Escribe los nombres y genera un árbol con las letras unidas en una sola pieza. Exporta SVG para cortadora láser y 3MF para impresora 3D.",
       "origen": {
@@ -53,6 +53,19 @@
         "solo": [
           "index.html"
         ]
+      }
+    },
+    {
+      "slug": "arbol-navidad-sin-base",
+      "nombre": "Árbol de Navidad con nombres (sin base)",
+      "tipo": "Herramienta",
+      "descripcion": "Las letras soldadas en una sola pieza, sin capa de base detrás. Añade mascotas con su huella, el año en lugar del tronco y un agujero para colgarlo. Descarga el SVG para la cortadora láser.",
+      "origen": {
+        "copia": "../ArbolNavidad",
+        "solo": [
+          "arbol-navidad.html"
+        ],
+        "inicio": "arbol-navidad.html"
       }
     },
     {
