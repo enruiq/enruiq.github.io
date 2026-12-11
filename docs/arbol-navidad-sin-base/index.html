@@ -236,20 +236,27 @@ function build(names, o){
   const W = o.ancho, k = W / 150;
   const rows = names.map(n => makeRow(n, o.track));
   const missing = [...new Set(rows.flatMap(r => r.missing))];
-  rows.sort((a, b) => a.inkW - b.inkW);
+  // de menos letras (arriba) a más letras (abajo); con las mismas letras, primero el más estrecho
+  const letras = r => Array.from(r.str.replace(/\s/g, '')).length;
+  rows.sort((a, b) => letras(a) - letras(b) || a.inkW - b.inkW);
   const n = rows.length;
   const items = [];
 
+  // Anchos en unidades de la letra sin escalar.
   // Proporción de los árboles de verdad: la fila de abajo mide entre 4,2 y 5 veces el alto de la letra.
   // Con nombres cortos o letra estrecha, las filas separan las letras para ensanchar (si no, sale una columna);
   // con nombres largos, las letras se estiran a lo alto (hasta 1,6 veces) para no quedar aplastadas.
-  const ratio = rows[n - 1].inkW / rows[0].capH;
-  const sComun = ratio < 4.2 ? W / (4.2 * rows[0].capH) : W / rows[n - 1].inkW;
-  const sy = sComun * Math.min(1.6, Math.max(1, ratio / 5));
-  const h0 = rows[0].capH * sy;
-  // cada fila es un poco más ancha que la de arriba; los nombres cortos separan las letras para llegar
-  const Wtop = Math.min(W, Math.max(rows[0].inkW * sComun, 0.45 * W));
-  const anchoFila = j => n === 1 ? W : Math.max(rows[j].inkW * sComun, Wtop + (W - Wtop) * j / (n - 1));
+  const capN = rows[0].capH, natMax = Math.max(...rows.map(r => r.inkW));
+  const Bn = Math.max(natMax, 4.2 * capN);
+  const estira = Math.min(1.6, Math.max(1, natMax / (5 * capN)));
+  // cada fila es más ancha que la de arriba, también si dos nombres miden lo mismo:
+  // entonces el de abajo separa sus letras lo justo para que el árbol siga abriéndose
+  const Tn = Math.min(Bn, Math.max(rows[0].inkW, 0.45 * Bn)), paso = 0.1 * Bn;
+  const anchos = [];
+  rows.forEach((r, j) => anchos.push(Math.max(r.inkW, n === 1 ? Bn : Tn + (Bn - Tn) * j / (n - 1), j ? anchos[j - 1] + paso : 0)));
+  const sComun = W / anchos[n - 1], sy = sComun * estira;
+  const h0 = capN * sy;
+  const anchoFila = j => anchos[j] * sComun;
   const R0 = 0.14 * W;
   let R = R0, hole = null, prevBottom = 0;
   const addStar = R => {
@@ -270,8 +277,8 @@ function build(names, o){
   rows.forEach((row0, i) => {
     const Wi = anchoFila(i);
     // los nombres cortos separan las letras en vez de hacerse más grandes
-    const g = row0.str.length;
-    const e = g > 1 ? Math.min(0.8, Math.max(0, (Wi / sComun - row0.inkW) / ((g - 1) * 100))) : 0;
+    const g = Array.from(row0.str).length;
+    const e = g > 1 ? Math.min(1,Math.max(0, (Wi / sComun - row0.inkW) / ((g - 1) * 100))) : 0;
     const row = e > 0 ? makeRow(row0.str, o.track + e) : row0;
     const s = sComun, h = row.capH * sy;
     const ov = Math.max(1.2 * k, 0.06 * h), ub = Math.max(1.8 * k, 0.09 * h);
