@@ -23,6 +23,7 @@ Portada con mi foto y una tarjeta por proyecto. Cada tarjeta lleva al proyecto, 
    - `origen`: de dónde sale el proyecto.
      - `{"copia": "../MiProyecto"}` para una web normal.
      - `{"next": "../MiProyecto"}` para Next.js.
+     - Si la página principal no se llama `index.html`, añade `"inicio": "mi-pagina.html"`.
      - En lugar de `origen`, `"externo": "https://…"` si el proyecto ya tiene su propia web.
 2. Ejecuta `node construir.mjs` y revisa la web con `node servir.mjs`.
 3. Sube los cambios a GitHub.
